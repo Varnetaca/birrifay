@@ -91,13 +91,33 @@ dl.num dt{font-weight:700;font-size:18px}dl.num dd{margin:0;color:var(--mut);fon
 .def a{font-size:14px;display:inline-block;padding:6px 0}
 .note{color:var(--mut);font-size:15px}
 .src{padding-left:20px;margin:0}.src li{margin:0 0 10px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.duo{display:grid;gap:10px}
+.duo a{display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
+.duo .ico,.cotta .ico{border:0}.duo b{display:block;font-family:var(--fd);font-size:18px;line-height:1.25}.duo small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.ric{border:0;margin:16px 0 0;padding:0;display:grid;gap:8px;min-width:0}
+.ric label{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.ric label:has(:checked){border-color:var(--amb);background:var(--soft)}.ric label:has(:focus-visible){outline:3px solid var(--amb);outline-offset:2px}
+.ric input{position:absolute;opacity:0;pointer-events:none}.ric b{display:block;font-family:var(--fd);font-size:18px;line-height:1.25}.ric small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.ric svg{width:36px;height:44px;display:block;margin:auto}
+.leg li.q{grid-template-columns:52px 1fr auto}.leg .qt{font-family:var(--fd);font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.leg li.a{display:block}
+.btn{display:block;width:100%;border-radius:8px;padding:14px;font-weight:600;border:1px solid var(--ctl);background:var(--card);margin-top:10px;text-align:center;text-decoration:none;color:var(--ink)}
+.quando{font-size:1.15rem;margin:28px 0 10px;color:var(--sea)}
+.cotta{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 10px}
+.cotta .hd{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}.cotta .hd .ico{width:52px;height:52px;padding:6px}
+.cotta h3{margin:0;font:700 19px/1.2 var(--fd)}.cotta .hd small{color:var(--mut);font-size:14px}
+.cotta ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:p}
+.cotta ol li{counter-increment:p;position:relative;padding:0 0 12px 34px;font-size:16px;line-height:1.5}
+.cotta ol li:before{content:counter(p);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--sea);color:var(--sea-ink);font:700 13px/23px var(--fd);text-align:center}
+.cotta .lk{display:inline-block;padding:8px 0 2px;font-size:15px;font-weight:600}
 .find{width:100%;background:var(--card);border:1px solid var(--ctl);border-radius:8px;padding:12px;margin:16px 0 4px;font-size:16px}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script src="testi.js?v=3"></script>
-<script src="scene.js?v=3"></script>
+<script src="testi.js?v=4"></script>
+<script src="ricette.js?v=4"></script>
+<script src="scene.js?v=4"></script>
 <script>
 {
 const {SC,PT,W,H}=SCENE,app=document.getElementById('app'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -122,17 +142,43 @@ function home(){const n=nDone(),nx=CAP.findIndex(c=>!DONE[c.id]);
  <main class="wrap"><div class="hero"><div class="big">${n} <small>/ ${CAP.length} capitoli</small></div><canvas id="cv" role="img" aria-label="Una pinta con dentro dei lieviti: si riempie man mano che leggi i capitoli"></canvas>
  <p class="prog">${n===CAP.length?'Pinta piena! Adesso puoi fare il fenomeno al pub.':'Finisci un capitolo e la pinta si riempie. Quella vera te la paghi tu.'}</p>
  <a class="cta" id="go" href="#/c/${(nx<0?0:nx)+1}">${n?nx<0?'Un altro giro':'Continua: '+CAP[nx].t:'Dai, si parte'}</a></div>
+ <h2>Adesso falla tu</h2><div class="duo"><a href="#/ingredienti">${ico('m_pale')}<span><b>Gli ingredienti</b><small>Malti, luppoli, lieviti e acqua: chi fa cosa e quanto metterne</small></span></a><a href="#/ricetta">${ico('bottiglia')}<span><b>Ricetta e procedimento</b><small>Scegli la birra e i litri: ti escono la spesa e tutti i passi</small></span></a></div>
  <h2>Dal chicco al bicchiere</h2><ol class="caps">${CAP.map((c,i)=>`<li class="${DONE[c.id]?'done':''}"><a href="#/c/${i+1}">${ico(c.ico)}<span><b>${i+1}. ${c.t}</b><small>${c.s}</small></span></a></li>`).join('')}</ol>
  <h2>Roba utile</h2><div class="tools"><a href="#/personaggi"><b>I personaggi</b><small>Chi sono quelle facce</small></a><a href="#/difetti"><b>Che schifo è?</b><small>I difetti: cosa senti e di chi è la colpa</small></a><a href="#/glossario"><b>Glossario</b><small>I paroloni, tradotti</small></a><a href="#/fonti"><b>Le fonti</b><small>Non ce lo siamo inventato</small></a></div></main>`;
  if(nx<0)document.getElementById('go').onclick=()=>{DONE={};save()};
  icons();start(document.getElementById('cv'),SC.pinta(),()=>.12+.88*nDone()/CAP.length,still)}
+
+/* ---- ricetta scelta: vale in tutta l'app ---- */
+let MIA={r:'pale',l:23};try{const m=JSON.parse(localStorage.getItem('bf_ric'));if(m&&RIC.some(r=>r.id===m.r)&&m.l>=10&&m.l<=30)MIA={r:m.r,l:Math.round(m.l)}}catch(e){}
+const salvaMia=()=>{try{localStorage.setItem('bf_ric',JSON.stringify(MIA))}catch(e){}};
+const mia=()=>conti(RIC.find(r=>r.id===MIA.r),MIA.l);
+const passi=p=>`<ol>${p[3].map(q=>`<li>${q.replace(/ (°C|kg|g|l)\b/g,'\u00a0$1')}</li>`).join('')}</ol>`;
+function miaCotta(id){const x=mia(),p=proc(x).find(q=>q[0]===id);
+ return`<div class="cotta" style="margin-bottom:14px"><h3>${p?p[1]:'Qui salti il turno'}</h3><small style="color:var(--mut);font-size:14px">${x.r.n}, ${x.L} litri${p?' · '+p[2]:''}</small>${p?passi(p):'<p style="margin:10px 0 4px">In questa ricetta il luppolo a freddo non c\'è. Se vuoi farlo, scegli la IPA.</p>'}<a class="lk" href="#/ricetta">Tutta la ricetta, o cambiala</a></div>`}
+const pinta=e=>`<svg viewBox="0 0 36 44" aria-hidden="true"><path d="M5 9h26l-3 32H8z" fill="${coloreH(e)}" stroke="#7d9096" stroke-width="2" stroke-linejoin="round"/><path d="M4 12c-2-6 4-9 8-7 3-5 10-5 13 0 5-2 9 3 7 7z" fill="#fff8ea" stroke="#dcc196" stroke-width="1.5"/></svg>`;
+function ricetta(){
+ page('Ricetta e procedimento',`<fieldset class="ric"><legend class="note" style="padding:0 0 10px">Che birra facciamo? Le dosi si calcolano da sole.</legend>${RIC.map(r=>`<label><input type="radio" name="ric" value="${r.id}"${r.id===MIA.r?' checked':''}>${pinta(conti(r,23).ebc)}<span><b>${r.n}</b><small>${r.s}</small></span></label>`).join('')}</fieldset>
+ <div class="ctl" style="margin-top:14px"><label for="rl"><span>Quanti litri</span><output class="v" id="ol"></output></label><input type="range" id="rl" min="10" max="30" step="1" value="${MIA.l}"></div><div id="rc"></div>`);
+ const $=k=>document.getElementById(k);
+ const dis=()=>{const x=mia(),sp=spesa(x);$('ol').textContent=x.L+' litri';let gr='';
+  $('rc').innerHTML=`<dl class="num"><div><dt>${n1(x.abv)}%</dt><dd>alcol, più o meno</dd></div><div><dt>${Math.round(x.ibu)} IBU</dt><dd>di amaro stimato</dd></div><div><dt>${Math.round(x.ebc)} EBC</dt><dd>colore ${coloreN(x.ebc)}</dd></div><div><dt>5-6 ore</dt><dd>il giorno della cotta, poi pronta in circa ${x.r.pronta}</dd></div></dl>
+  <h2>La spesa</h2><ul class="leg">${sp.map(s=>`<li class="q">${ico(s[0])}<span><b>${s[1]}</b><small>${s[2]}</small></span><span class="qt">${s[3]}</span></li>`).join('')}</ul><button class="btn" id="sh">Manda la lista della spesa</button><a class="btn" href="#/ingredienti">Chi sono questi ingredienti?</a>
+  <h2>Gli attrezzi</h2><ul class="leg">${attrezzi(x).map(a=>`<li class="a"><b>${a[0]}</b><small>${a[1]}</small></li>`).join('')}</ul>
+  <h2>Il procedimento</h2><p class="warn"><b>Questo è serio.</b> Hai decine di litri di liquido bollente: scarpe chiuse, niente bambini o animali intorno, e non spostare la pentola piena. Il fornellone a gas usalo solo all'aperto: al chiuso il monossido uccide e non si sente.</p>
+  ${proc(x).map(p=>{const i=CAP.findIndex(c=>c.id===p[0]),h=p[4]&&p[4]!==gr?`<h2 class="quando">${gr=p[4]}</h2>`:'';return h+`<section class="cotta"><div class="hd">${ico(CAP[i].ico)}<div><h3>${p[1]}</h3><small>${p[2]}</small></div></div>${passi(p)}<a class="lk" href="#/c/${i+1}">Guarda cosa succede dentro</a></section>`}).join('')}
+  <p class="note">I conti sono stime: contano su un'efficienza del 70% e circa 3 litri l'ora persi in vapore. Ogni pentola ha il suo carattere, quindi alla prima cotta segnati i numeri e alla seconda aggiusti. Gli alfa-acidi cambiano a ogni raccolto: guarda quelli scritti sulla busta.</p>`;
+  $('sh').onclick=async()=>{const t=`${x.r.n}, ${x.L} litri\n`+sp.map(s=>`- ${s[1]}: ${s[3]} (${s[2].toLowerCase()})`).join('\n')+'\n\nFatta con Birrifay';
+   try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);$('sh').textContent='Copiata, incollala dove vuoi'}catch(e){if(e.name!=='AbortError')$('sh').textContent='Non è partita: riprova'}};
+  icons()};
+ document.querySelectorAll('[name=ric]').forEach(r=>r.onchange=()=>{MIA.r=r.value;salvaMia();dis()});
+ $('rl').oninput=()=>{MIA.l=+$('rl').value;salvaMia();dis()};dis()}
 
 function chap(i,s0=0){const c=CAP[i];let s=s0,val=0,paused=still;
  app.innerHTML=top_(c.t,`${i+1} di ${CAP.length}`)+`<main class="wrap"><div class="stage"><canvas id="cv" role="img"></canvas></div><div class="bar"><div class="dots" id="dots"></div><button class="play" id="pl"></button></div><div id="ctl"></div><section class="step" id="st" aria-live="polite"></section><div class="nav"><button id="pv">Indietro</button><button class="p" id="nx"></button></div>
  <h2>Chi c'è in scena</h2><ul class="leg">${LEG[c.id].map(k=>{const p=CAST.find(q=>q[0]===k);return`<li>${ico(k)}<span><b>${p[1]}</b><small>${LEGX[c.id+'/'+k]||p[2]}</small></span></li>`}).join('')}</ul>
  <h2>La chimica, senza piangere</h2><div class="eq"><strong>${c.chim[0]}</strong><p>${c.chim[1]}</p></div>
  <h2>I numeri veri</h2><dl class="num"><div><dt>Quanto dura</dt><dd>${c.tempo}</dd></div>${c.num.map(n=>`<div><dt>${n[0]}</dt><dd>${n[1]}</dd></div>`).join('')}</dl>
- <h2>Quando tocca a te</h2><p class="txt">${c.pra}</p><h2>Qui si fanno i danni</h2><p class="warn">${c.err}</p>
+ <h2>Quando tocca a te</h2>${miaCotta(c.id)}<p class="txt">${c.pra}</p><h2>Qui si fanno i danni</h2><p class="warn">${c.err}</p>
  <a class="cta next" href="${i+1<CAP.length?'#/c/'+(i+2):'#/'}">${i+1<CAP.length?'Prossimo: '+CAP[i+1].t:'Torna alla pinta'}</a></main>`;bk();
  const $=x=>document.getElementById(x);
  const pl=()=>{$('pl').innerHTML=paused?'<svg viewBox="0 0 16 16"><path d="M3 1l11 7-11 7z"/></svg>':'<svg viewBox="0 0 16 16"><path d="M3 1h4v14H3zM9 1h4v14H9z"/></svg>';$('pl').setAttribute('aria-label',paused?'Avvia animazione':'Ferma animazione')};
@@ -149,6 +195,8 @@ function chap(i,s0=0){const c=CAP[i];let s=s0,val=0,paused=still;
 function page(t,h){stop();app.innerHTML=top_(t)+`<main class="wrap">${h}</main>`;bk();icons()}
 const esc=s=>s.replace(/</g,'&lt;');
 const PG={
+ ricetta,
+ ingredienti:()=>page('Gli ingredienti',`<p class="note">Quattro cose in croce: malto, luppolo, lievito, acqua. Il casino sta nello scegliere quali.</p>${ING.map(g=>`<h2>${g.t}</h2><p class="note" style="margin:-6px 0 12px">${g.s} <a href="#/c/${CAP.findIndex(c=>c.id===g.cap)+1}">Guardali al lavoro</a></p><ul class="leg">${g.v.map(v=>`<li>${ico(v[0])}<span><b>${v[1]}</b><small>${v[2]}</small><small style="color:var(--ink);font-weight:600">${v[3][0].toUpperCase()+v[3].slice(1)}</small></span></li>`).join('')}</ul>`).join('')}<a class="cta next" href="#/ricetta">Ok, facciamola</a>`),
  personaggi:()=>page('I personaggi',`<p class="note">I colori e le forme sono sempre gli stessi in tutti i capitoli. Le facce ce le siamo inventate, il lavoro che fanno è vero.</p>${CAST.map(p=>`<div class="who">${ico(p[0])}<div><b>${p[1]}</b><p>${p[2]}</p></div></div>`).join('')}`),
  difetti:()=>page('Che schifo è?',`<p class="note">Assaggia, trova la puzza e scopri di chi è la colpa. Spoiler: tua.</p>${DIF.map(d=>`<div class="def"><b>${d[0]}</b><p><em>${d[1]}.</em> ${d[2]}</p><a href="#/c/${d[3]}">Vai a: ${CAP[d[3]-1].t}</a></div>`).join('')}`),
  glossario:()=>{page('Glossario',`<input class="find" id="q" type="search" placeholder="Cerca una parola" aria-label="Cerca una parola"><div id="gl"></div>`);const d=q=>{const r=GLO.filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(q.toLowerCase()));document.getElementById('gl').innerHTML=r.length?r.map(g=>`<div class="def"><b>${g[0]}</b><p>${g[1]}</p></div>`).join(''):`<p class="note">Niente con "${esc(q)}". Prova con meno lettere, o è una parola che non sappiamo manco noi.</p>`};d('');document.getElementById('q').oninput=e=>d(e.target.value.trim())},

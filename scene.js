@@ -278,5 +278,17 @@ const PT={
  acetolattato:(c)=>rr(c,14,20,44,32,8,'#d8cfc4','rgba(40,25,0,.5)',2.5),
  proteinaz:(c)=>rr(c,10,24,52,24,12,'#6db7ff','#1f4a73',3),ltp:(c)=>{c.beginPath();for(let j=0;j<6;j++)c.lineTo(14+j*9,j%2?46:26);c.strokeStyle=P.prot;c.lineWidth=9;c.lineJoin='round';c.lineCap='round';c.stroke()},
  grasso:(c)=>{for(const[x,y]of[[26,24],[46,37],[28,51]]){c.beginPath();c.ellipse(x,y,17,8,0,0,TAU);c.fillStyle='#b4cd5a';c.fill()}}};
+/* dispensa: malti, luppoli, lieviti e il resto */
+const semi=(a,b)=>c=>{grain(c,24,24,1.15,-.5,a);grain(c,48,32,1.15,.5,b||a);grain(c,30,50,1.15,-.1,a)};
+const lievitino=(col,fn)=>(c,t)=>{yeast(c,36,40,22,t,'ok',{col});fn&&fn(c)};
+Object.assign(PT,{m_pils:semi('#f3dc96'),m_pale:semi('#e3b05c'),m_frum:semi('#f0cf8a','#d9a24e'),m_monaco:semi('#c07a35'),m_crystal:semi('#a04a1c','#c4682a'),m_tostato:semi('#7d5240','#8f6049'),
+ fiocchi:c=>{for(const[x,y,a]of[[24,24,.4],[48,30,-.5],[28,48,-.2],[51,52,.6]]){c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.ellipse(0,0,12,8.5,0,0,TAU);c.fillStyle='#f1e2bd';c.fill();c.strokeStyle='#a98a4e';c.lineWidth=1.5;c.stroke();line(c,-7,0,7,0,'#c9ab6c',1.5);c.restore()}},
+ zucchero:c=>{for(const[x,y]of[[24,46],[48,46],[36,24]])rr(c,x-11,y-10,22,20,4,'#fff','#b9c7ca',2)},
+ metabi:c=>{rr(c,20,22,32,40,6,'#dfeaf2','#6d8790',2.5);rr(c,18,12,36,12,4,P.o2);rr(c,24,36,24,16,3,'#fff');line(c,29,44,43,44,'#6d8790',2.5)},
+ citra:c=>{circ(c,36,37,23,'#d8f04a','#7d9a1c',3);circ(c,36,37,17,'#f3fbb8');for(let i=0;i<4;i++){const a=i*Math.PI/4;line(c,36-Math.cos(a)*17,37-Math.sin(a)*17,36+Math.cos(a)*17,37+Math.sin(a)*17,'#b8d02c',2)}},
+ mosaic:c=>{for(const[x,y]of[[26,44],[46,44],[36,27]]){circ(c,x,y,12,'#6478d6','#2b3577',2.5);star(c,x,y-2,5,'#2b3577')}},
+ lie_ing:lievitino('#d9a05a',c=>{rr(c,25,6,22,16,2,'#1b2a30','#5fc0d1',1.5);line(c,18,22,54,22,'#1b2a30',5)}),
+ lie_wei:lievitino('#f0cf6a',c=>{c.beginPath();c.moveTo(20,23);c.lineTo(36,5);c.lineTo(52,23);c.closePath();c.fillStyle='#47742c';c.fill();line(c,17,23,55,23,'#5d8a3c',5);line(c,45,17,53,6,'#fff',3)}),
+ lie_sai:lievitino('#eab07a',c=>{c.beginPath();c.ellipse(36,22,25,5,0,0,TAU);c.fillStyle='#e8cf8a';c.fill();c.beginPath();c.arc(36,20,13,Math.PI,0);c.fillStyle='#e8cf8a';c.fill();line(c,24,19,48,19,'#c0453a',3)})});
 window.SCENE={SC,PT,W,H};
 })();

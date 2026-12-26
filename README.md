@@ -4,4 +4,4 @@ Come si fa la birra, vista da dentro: animazioni passo per passo di quello che s
 
 App: https://varnetaca.github.io/birrifay/
 
-I testi sono in `testi.js`, le animazioni in `scene.js`.
+I testi sono in `testi.js`, ingredienti, ricette e procedimento in `ricette.js`, le animazioni in `scene.js`.

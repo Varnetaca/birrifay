@@ -1,4 +1,4 @@
-const V='bf-v3',SHELL=['./','index.html','testi.js?v=3','scene.js?v=3','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='bf-v4',SHELL=['./','index.html','testi.js?v=4','ricette.js?v=4','scene.js?v=4','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bf-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request,e.request.url.startsWith(self.location.origin)?{cache:'no-cache'}:{}).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true}))))});
