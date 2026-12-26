@@ -39,13 +39,10 @@ canvas{display:block;width:100%;height:auto}
 h2{font-size:1.45rem;letter-spacing:-.01em;margin:36px 0 12px;line-height:1.15;font-weight:700}
 .caps{list-style:none;margin:0;padding:0;position:relative}
 .caps:before{content:"";position:absolute;left:33px;top:30px;bottom:30px;width:2px;background:var(--line)}
-.caps a{display:grid;grid-template-columns:68px 1fr auto;gap:14px;align-items:center;padding:8px 0;text-decoration:none;color:inherit;position:relative}
+.caps a{display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center;padding:8px 0;text-decoration:none;color:inherit;position:relative}
 .ico{width:68px;height:68px;border-radius:50%;background:var(--night);border:3px solid var(--bg);overflow:hidden;padding:8px}
 .done .ico{border-color:var(--amb)}
 .caps b{display:block;font-size:18px;line-height:1.25}.caps small{color:var(--mut);font-size:14px;line-height:1.4;display:block}
-.ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--ctl);display:grid;place-items:center}
-.done .ck{background:var(--amb);border-color:var(--amb)}
-.done .ck:after{content:"";width:5px;height:10px;border:solid #1b1200;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tools a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:inherit}
 .tools b{display:block;color:var(--sea);font-weight:600}.tools small{color:var(--mut);font-size:13px;line-height:1.4;display:block;margin-top:2px}
@@ -99,8 +96,8 @@ dl.num dt{font-weight:700;font-size:18px}dl.num dd{margin:0;color:var(--mut);fon
 </head>
 <body>
 <div id="app"></div>
-<script src="testi.js"></script>
-<script src="scene.js"></script>
+<script src="testi.js?v=3"></script>
+<script src="scene.js?v=3"></script>
 <script>
 {
 const {SC,PT,W,H}=SCENE,app=document.getElementById('app'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -124,9 +121,10 @@ function home(){const n=nDone(),nx=CAP.findIndex(c=>!DONE[c.id]);
  app.innerHTML=`<header class="wrap"><div class="brand">Birri<span>fay</span></div><h1>Come cavolo si fa la birra?</h1><p>Te lo facciamo vedere da dentro: zuccheri, enzimi, luppolo e lieviti che sgobbano. Noi intanto beviamo.</p></header>
  <main class="wrap"><div class="hero"><div class="big">${n} <small>/ ${CAP.length} capitoli</small></div><canvas id="cv" role="img" aria-label="Una pinta con dentro dei lieviti: si riempie man mano che leggi i capitoli"></canvas>
  <p class="prog">${n===CAP.length?'Pinta piena! Adesso puoi fare il fenomeno al pub.':'Finisci un capitolo e la pinta si riempie. Quella vera te la paghi tu.'}</p>
- <a class="cta" href="#/c/${(nx<0?0:nx)+1}">${n?nx<0?'Un altro giro':'Continua: '+CAP[nx].t:'Dai, si parte'}</a></div>
- <h2>Dal chicco al bicchiere</h2><ol class="caps">${CAP.map((c,i)=>`<li class="${DONE[c.id]?'done':''}"><a href="#/c/${i+1}">${ico(c.ico)}<span><b>${i+1}. ${c.t}</b><small>${c.s}</small></span><span class="ck" role="img" aria-label="${DONE[c.id]?'Letto':'Da leggere'}"></span></a></li>`).join('')}</ol>
+ <a class="cta" id="go" href="#/c/${(nx<0?0:nx)+1}">${n?nx<0?'Un altro giro':'Continua: '+CAP[nx].t:'Dai, si parte'}</a></div>
+ <h2>Dal chicco al bicchiere</h2><ol class="caps">${CAP.map((c,i)=>`<li class="${DONE[c.id]?'done':''}"><a href="#/c/${i+1}">${ico(c.ico)}<span><b>${i+1}. ${c.t}</b><small>${c.s}</small></span></a></li>`).join('')}</ol>
  <h2>Roba utile</h2><div class="tools"><a href="#/personaggi"><b>I personaggi</b><small>Chi sono quelle facce</small></a><a href="#/difetti"><b>Che schifo è?</b><small>I difetti: cosa senti e di chi è la colpa</small></a><a href="#/glossario"><b>Glossario</b><small>I paroloni, tradotti</small></a><a href="#/fonti"><b>Le fonti</b><small>Non ce lo siamo inventato</small></a></div></main>`;
+ if(nx<0)document.getElementById('go').onclick=()=>{DONE={};save()};
  icons();start(document.getElementById('cv'),SC.pinta(),()=>.12+.88*nDone()/CAP.length,still)}
 
 function chap(i,s0=0){const c=CAP[i];let s=s0,val=0,paused=still;
@@ -157,7 +155,7 @@ const PG={
  fonti:()=>page('Le fonti',`<p class="note">Dati e temperature vengono da queste pagine, consultate a dicembre 2026 (alcune solo in parte), più nozioni comuni di birrificazione. I testi li abbiamo riscritti a modo nostro e le animazioni semplificano: molecole, tempi e proporzioni non sono in scala.</p><h2>Consultate online</h2><ol class="src">${FON.map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></li>`).join('')}</ol><h2>Libri per approfondire</h2><p class="note">Sono i testi di riferimento del settore. Non sono stati usati direttamente per scrivere l'app.</p><ul class="src">${LIB.map(l=>`<li>${l}</li>`).join('')}</ul>`)};
 function route(){const h=location.hash.slice(2).split('/');scrollTo(0,0);if(h[0]==='c'&&CAP[+h[1]-1])chap(+h[1]-1,Math.min(CAP[+h[1]-1].passi.length-1,Math.max(0,(+h[2]||1)-1)));else if(Object.hasOwn(PG,h[0]))PG[h[0]]();else home()}
 addEventListener('hashchange',route);route();
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 }
 </script>
 </body>
